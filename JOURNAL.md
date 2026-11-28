@@ -17,7 +17,7 @@
 ### Dépenses
 | Poste | Montant | Statut | ROI |
 |---|---|---|---|
-| Domaine .fr | ~10 €/an | à demander | — |
+| Domaine dernieregelee.fr (OVH, 3 ans) | 18,70 € TTC | acheté par l'utilisateur | — |
 
 ### Registre des assets et dépendances
 | Élément | Source | Licence |
@@ -26,3 +26,10 @@
 
 ### Temps
 Session 1 : ~1 h, 0 interruption.
+
+## Session 1 (suite) — 28/11/2026 19:30
+- Utilisateur : particulier non professionnel ; mesure d'audience = Cloudflare Web Analytics (gratuit).
+- Domaine : dernieregelee.fr chez OVH, 3 ans, 18,70 € TTC (renouvellement 7,79 € HT/an). Aucune option d'hébergement OVH (inutile : Cloudflare Pages).
+- Dépôt GitHub syrxXx/dernieregelee créé par l'utilisateur. Lecture OK, **push refusé (403)** : l'application Claude GitHub n'est pas installée sur le dépôt.
+- Friction : l'utilisateur a d'abord ajouté un connecteur MCP personnalisé (Copilot), puis cherché un compte « claude » à inviter comme collaborateur. Le bon chemin (connecteur GitHub prêt à l'emploi + application GitHub Claude) n'est pas évident pour un abonné Pro. Risque réel : inviter un inconnu nommé « Claude » avec droits d'écriture.
+- Friction : le formulaire Cloudflare trouvé en premier était une demande de démo commerciale, pas l'inscription.
