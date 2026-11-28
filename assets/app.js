@@ -61,6 +61,7 @@ async function init() {
     if (!c) return;
     input.value = `${c[0]} (${c[1]})`;
     close();
+    status.textContent = "";
     current = { nom: `${c[0]} (${c[1]})`, lat: c[2], lon: c[3] };
     history.replaceState(null, "", `?c=${encodeURIComponent(c[0])}&cp=${c[1]}`);
     show(true);
