@@ -42,3 +42,9 @@ Session 1 : ~1 h, 0 interruption.
 - Décision en attente : l'utilisateur veut des volumes de mots-clés avant d'acheter le domaine (Trends + Ubersuggest demandés). Domaine pas encore acheté.
 - Friction : aucun outil de mots-clés accessible depuis l'espace de travail → délégué à l'utilisateur.
 - Incertitude juridique notée : Cloudflare Web Analytics n'est pas dans la liste CNIL des outils exemptés ; sans cookie, mais un script lit des infos du terminal. À revérifier avant lancement.
+
+## Vérification mots-clés (28/11 19:55, faite par l'utilisateur)
+- Google Trends FR 5 ans : « saints de glace » écrase tout (pic chaque mai, max en 2026) ; « quand planter tomates » faible mais visible chaque printemps ; « dernières gelées », « calendrier semis », « gelées tardives » ≈ 0. Requêtes associées : données insuffisantes.
+- Ubersuggest (sans compte) : « dernières gelées » 10/mois (KD 18) ; « date dernière gelée » aucune donnée (KD 12) ; une requête (probablement « quand planter les tomates ») 8,1 k/mois, KD 31. Courbe incohérente (pic en octobre) : fiabilité faible, ordre de grandeur seulement.
+- **Décision** : le vocabulaire « dernière gelée » n'est pas recherché. Le besoin s'exprime par « quand planter… » et « saints de glace ». On garde l'outil et les données, on change le nom, le domaine et l'angle des pages : accueil « quand planter », page phare « Saints de glace : risque réel de gel après le 13 mai chez vous » (calculée par station), fiches légumes titrées « Quand planter les tomates ».
+- Domaine dernieregelee.fr **non acheté** (bonne chose). Nouveau domaine proposé : quandplanter.fr.
