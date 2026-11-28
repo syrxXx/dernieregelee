@@ -1,0 +1,463 @@
+{
+ "_doc": "Décalages en semaines par rapport à la date de dernière gelée retenue (négatif = avant, positif = après). 'interieur' = semaines entre semis à l'abri et mise en place. Sources : UNH Extension (tableau 'When to plant your vegetable garden'), Purdue HO-186-W pour les groupes de rusticité et les cas notés 'purdue'.",
+ "sources": {
+  "unh": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet",
+  "purdue": "https://www.extension.purdue.edu/extmedia/HO/HO-186-W.pdf"
+ },
+ "groupes": {
+  "rustique": "Supporte les gelées franches.",
+  "demi-rustique": "Supporte les petites gelées.",
+  "sensible": "Abîmé par le gel : à installer après la dernière gelée.",
+  "tres-sensible": "Craint le gel et le froid (moins de 10 °C la nuit) : attendre que tout se réchauffe."
+ },
+ "legumes": [
+  {
+   "slug": "tomate",
+   "nom": "Tomate",
+   "groupe": "sensible",
+   "interieur": [
+    6,
+    8
+   ],
+   "place": [
+    1,
+    2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "poivron-piment",
+   "nom": "Poivron et piment",
+   "groupe": "tres-sensible",
+   "interieur": [
+    8,
+    10
+   ],
+   "place": [
+    2,
+    2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "aubergine",
+   "nom": "Aubergine",
+   "groupe": "tres-sensible",
+   "interieur": [
+    8,
+    10
+   ],
+   "place": [
+    2,
+    3
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "courgette",
+   "nom": "Courgette",
+   "groupe": "tres-sensible",
+   "interieur": [
+    3,
+    4
+   ],
+   "place": [
+    2,
+    2
+   ],
+   "mode": "plant_ou_semis",
+   "note": "Semis direct possible quand le sol atteint environ 21 °C.",
+   "src": "unh"
+  },
+  {
+   "slug": "courge-potiron",
+   "nom": "Courge et potiron",
+   "groupe": "tres-sensible",
+   "interieur": [
+    3,
+    4
+   ],
+   "place": [
+    2,
+    2
+   ],
+   "mode": "plant_ou_semis",
+   "note": "Semis direct possible quand le sol atteint environ 21 °C.",
+   "src": "unh"
+  },
+  {
+   "slug": "concombre",
+   "nom": "Concombre",
+   "groupe": "tres-sensible",
+   "interieur": [
+    3,
+    4
+   ],
+   "place": [
+    1,
+    2
+   ],
+   "mode": "plant_ou_semis",
+   "note": "Semis direct possible quand le sol atteint environ 21 °C.",
+   "src": "unh"
+  },
+  {
+   "slug": "melon",
+   "nom": "Melon",
+   "groupe": "tres-sensible",
+   "interieur": [
+    3,
+    4
+   ],
+   "place": [
+    2,
+    2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "haricot",
+   "nom": "Haricot",
+   "groupe": "sensible",
+   "interieur": null,
+   "place": [
+    0,
+    1
+   ],
+   "mode": "semis",
+   "note": "Récolte courte : semez en plusieurs fois, toutes les 2 à 3 semaines.",
+   "src": "unh"
+  },
+  {
+   "slug": "mais-doux",
+   "nom": "Maïs doux",
+   "groupe": "sensible",
+   "interieur": null,
+   "place": [
+    2,
+    3
+   ],
+   "mode": "semis",
+   "note": "Le sol doit atteindre environ 16 °C.",
+   "src": "unh"
+  },
+  {
+   "slug": "basilic",
+   "nom": "Basilic",
+   "groupe": "tres-sensible",
+   "interieur": [
+    6,
+    8
+   ],
+   "place": [
+    2,
+    2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "celeri",
+   "nom": "Céleri",
+   "groupe": "demi-rustique",
+   "interieur": [
+    10,
+    12
+   ],
+   "place": [
+    0,
+    1
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "pomme-de-terre",
+   "nom": "Pomme de terre",
+   "groupe": "rustique",
+   "interieur": null,
+   "place": [
+    -2,
+    -1
+   ],
+   "mode": "tubercule",
+   "note": "Les feuilles qui sortent restent sensibles au gel : buttez si une gelée est annoncée.",
+   "src": "unh"
+  },
+  {
+   "slug": "patate-douce",
+   "nom": "Patate douce",
+   "groupe": "tres-sensible",
+   "interieur": null,
+   "place": [
+    1,
+    2
+   ],
+   "mode": "plant",
+   "note": "Se plante en boutures racinées.",
+   "src": "unh"
+  },
+  {
+   "slug": "laitue",
+   "nom": "Laitue",
+   "groupe": "demi-rustique",
+   "interieur": [
+    4,
+    5
+   ],
+   "place": [
+    -4,
+    -3
+   ],
+   "mode": "plant_ou_semis",
+   "note": "Semez un peu toutes les 2 à 3 semaines pour étaler la récolte.",
+   "src": "unh"
+  },
+  {
+   "slug": "epinard",
+   "nom": "Épinard",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -6,
+    -3
+   ],
+   "mode": "plant_ou_semis",
+   "src": "unh"
+  },
+  {
+   "slug": "blette",
+   "nom": "Blette (bette)",
+   "groupe": "demi-rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -2,
+    -2
+   ],
+   "mode": "plant_ou_semis",
+   "note": "En semis direct : environ 4 semaines avant la dernière gelée.",
+   "src": "unh"
+  },
+  {
+   "slug": "chou-pomme",
+   "nom": "Chou pommé",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -4,
+    -4
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "chou-kale",
+   "nom": "Chou kale",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -4,
+    -4
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "brocoli",
+   "nom": "Brocoli",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "chou-fleur",
+   "nom": "Chou-fleur",
+   "groupe": "demi-rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -2,
+    -2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "chou-de-bruxelles",
+   "nom": "Chou de Bruxelles",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "chou-rave",
+   "nom": "Chou-rave",
+   "groupe": "rustique",
+   "interieur": [
+    4,
+    6
+   ],
+   "place": [
+    -4,
+    -4
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "poireau",
+   "nom": "Poireau",
+   "groupe": "rustique",
+   "interieur": [
+    8,
+    10
+   ],
+   "place": [
+    -4,
+    -4
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "oignon",
+   "nom": "Oignon",
+   "groupe": "rustique",
+   "interieur": [
+    8,
+    10
+   ],
+   "place": [
+    -4,
+    -4
+   ],
+   "mode": "plant",
+   "note": "Ou bulbilles plantées directement à la même période.",
+   "src": "unh"
+  },
+  {
+   "slug": "persil",
+   "nom": "Persil",
+   "groupe": "demi-rustique",
+   "interieur": [
+    9,
+    10
+   ],
+   "place": [
+    -3,
+    -2
+   ],
+   "mode": "plant",
+   "src": "unh"
+  },
+  {
+   "slug": "radis",
+   "nom": "Radis",
+   "groupe": "rustique",
+   "interieur": null,
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "semis",
+   "note": "Semez un peu toutes les 2 semaines.",
+   "src": "unh"
+  },
+  {
+   "slug": "navet",
+   "nom": "Navet",
+   "groupe": "rustique",
+   "interieur": null,
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "semis",
+   "src": "unh"
+  },
+  {
+   "slug": "petit-pois",
+   "nom": "Petit pois",
+   "groupe": "rustique",
+   "interieur": null,
+   "place": [
+    -6,
+    -4
+   ],
+   "mode": "semis",
+   "note": "Dès que le sol n'est plus gelé ni détrempé.",
+   "src": "purdue"
+  },
+  {
+   "slug": "carotte",
+   "nom": "Carotte",
+   "groupe": "demi-rustique",
+   "interieur": null,
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "semis",
+   "src": "purdue"
+  },
+  {
+   "slug": "betterave",
+   "nom": "Betterave",
+   "groupe": "demi-rustique",
+   "interieur": null,
+   "place": [
+    -4,
+    -2
+   ],
+   "mode": "semis",
+   "note": "Le sol doit atteindre environ 7 °C (UNH).",
+   "src": "purdue"
+  },
+  {
+   "slug": "panais",
+   "nom": "Panais",
+   "groupe": "demi-rustique",
+   "interieur": null,
+   "place": [
+    0,
+    1
+   ],
+   "mode": "semis",
+   "src": "unh"
+  }
+ ]
+}

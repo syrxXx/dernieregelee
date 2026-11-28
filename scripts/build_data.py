@@ -13,7 +13,7 @@ Définitions :
 - Station retenue si >= MIN_YEARS saisons de printemps valides sur la période.
 Seuils : 0 °C (gel sous abri, définition standard) et 2 °C (gelée au sol probable).
 """
-import csv, gzip, io, json, math, os, sys
+import csv, gzip, json, math, os, re, sys
 from datetime import date
 from collections import defaultdict
 
@@ -115,8 +115,26 @@ def summarize(spring, autumn):
 def main(raw_dir, out_dir):
     paths = sorted(os.path.join(raw_dir, f) for f in os.listdir(raw_dir) if f.endswith(".csv.gz"))
     print(f"{len(paths)} fichiers", file=sys.stderr)
-    meta, tn = read_files(paths)
     os.makedirs(os.path.join(out_dir, "hist"), exist_ok=True)
+    stations, total = [], 0
+    # Traitement département par département pour limiter la mémoire
+    groups = defaultdict(list)
+    for p in paths:
+        m = re.search(r"(?:departement_|Q_)([0-9AB]{2,3})_", os.path.basename(p))
+        groups[m.group(1) if m else p].append(p)
+    for dep, files in sorted(groups.items()):
+        meta, tn = read_files(files)
+        total += len(tn)
+        stations += process(meta, tn, out_dir)
+        print(f"dép. {dep}: {len(tn)} stations lues", file=sys.stderr)
+    stations.sort(key=lambda s: s["id"])
+    with open(os.path.join(out_dir, "stations.json"), "w") as f:
+        json.dump({"periode": [Y0, Y1], "seuils": list(THRESHOLDS), "stations": stations},
+                  f, separators=(",", ":"), ensure_ascii=False)
+    print(f"{len(stations)} stations retenues sur {total}", file=sys.stderr)
+
+
+def process(meta, tn, out_dir):
     stations = []
     for sid, series in tn.items():
         st = season_stats(series)
@@ -135,11 +153,7 @@ def main(raw_dir, out_dir):
         stations.append(rec)
         with open(os.path.join(out_dir, "hist", f"{sid}.json"), "w") as f:
             json.dump(hist, f, separators=(",", ":"))
-    stations.sort(key=lambda s: s["id"])
-    with open(os.path.join(out_dir, "stations.json"), "w") as f:
-        json.dump({"periode": [Y0, Y1], "seuils": list(THRESHOLDS), "stations": stations},
-                  f, separators=(",", ":"), ensure_ascii=False)
-    print(f"{len(stations)} stations retenues sur {len(tn)}", file=sys.stderr)
+    return stations
 
 
 if __name__ == "__main__":

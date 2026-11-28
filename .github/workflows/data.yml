@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "17 3 15 1 *"  # chaque 15 janvier : intégrer l'hiver écoulé
 
+concurrency:
+  group: data
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -34,4 +38,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data
           git diff --cached --quiet || git commit -m "Données : mise à jour automatique Météo-France"
+          git pull --rebase origin main
           git push

@@ -1,0 +1,36 @@
+<!--{"slug":"methode","h":"Méthode","title":"Méthode : comment nous calculons la date des dernières gelées","desc":"Données Météo-France utilisées, définition de la dernière gelée, calcul des risques, choix de la station, limites et usage de l'IA."}-->
+<h1>Méthode</h1>
+<p class="lead">Tout ce qui est affiché vient de mesures publiques et d'un calcul reproductible. Voici lequel, et ce qu'il ne dit pas.</p>
+<h2>Les données</h2>
+<p>Nous utilisons les <a href="https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes">données climatologiques de base quotidiennes</a> de Météo-France, publiées en données ouvertes (Licence Ouverte). Nous gardons la température minimale de chaque jour (TN), mesurée sous abri, à environ 1,50 m du sol, pour les printemps et automnes de {{P0}} à {{P1}}.</p>
+<p>Une station est retenue si au moins 20 printemps sont complets (moins de 5 % de jours manquants entre le 1er janvier et le 31 juillet). <strong>{{STATIONS}} stations</strong> de métropole remplissent cette condition.</p>
+<h2>Les définitions</h2>
+<ul>
+<li><strong>Dernière gelée de printemps</strong> : le dernier jour entre le 1er janvier et le 31 juillet où la température minimale est descendue à 0 °C ou moins. C'est la définition météorologique habituelle.</li>
+<li><strong>Première gelée d'automne</strong> : le premier jour à partir du 1er août avec 0 °C ou moins.</li>
+<li><strong>Gelée au sol possible</strong> : même calcul avec un seuil de 2 °C sous abri. Par nuit claire et sans vent, l'air au ras du sol est souvent plus froid de 2 à 3 °C que sous l'abri : une minimale de +1 ou +2 °C peut donc donner de la gelée blanche sur les plants.</li>
+</ul>
+<h2>Les niveaux de risque</h2>
+<p>Pour chaque station, nous classons les 30 dates de dernière gelée et prenons :</p>
+<ul>
+<li><strong>1 année sur 2</strong> : la médiane. La moitié des printemps ont eu leur dernière gelée avant, la moitié après.</li>
+<li><strong>1 année sur 5</strong> : 80 % des printemps ont eu leur dernière gelée avant cette date.</li>
+<li><strong>1 année sur 10</strong> : 90 % des printemps.</li>
+</ul>
+<p>Un printemps sans aucune gelée compte comme le plus précoce. Pour l'automne, c'est l'inverse (20 % et 10 % des automnes ont gelé avant la date affichée).</p>
+<h2>Le choix de la station</h2>
+<p>Pour votre commune, nous prenons la station retenue la plus proche du centre de la commune, à vol d'oiseau. Nous affichons sa distance et son altitude. Au-delà de 25 km, le résultat est signalé comme indicatif.</p>
+<h2>Le calendrier de semis</h2>
+<p>Pour chaque légume, nous appliquons un décalage en semaines par rapport à la date de dernière gelée choisie (par exemple, tomates : plantation 1 à 2 semaines après ; semis à l'abri 6 à 8 semaines avant la plantation). Ces décalages viennent de guides de vulgarisation agricole universitaires (University of New Hampshire Extension, Purdue University Extension), cités sur chaque fiche. Ils dépendent de la plante et non du pays. Là où le gel est rare (littoral méditerranéen, Corse), le calendrier est calé sur le 1er février comme simple repère.</p>
+<h2>Les limites, honnêtement</h2>
+<ul>
+<li>Un jardin n'est pas une station météo : fond de vallée, pente, ville, bord de mer ou haie peuvent décaler le gel de plusieurs jours, voire semaines.</li>
+<li>La commune est représentée par son centre ; en montagne, l'altitude de votre jardin peut être très différente de celle de la station.</li>
+<li>Ce sont des statistiques du passé. Elles ne remplacent pas la prévision météo des jours qui viennent.</li>
+<li>Les décalages des légumes sont des moyennes ; variétés précoces ou tardives, voile d'hivernage et serre changent la donne.</li>
+</ul>
+<h2>Mise à jour</h2>
+<p>Le calcul est relancé automatiquement chaque année en janvier pour intégrer le dernier hiver. Dernière génération du site : {{DATE}}.</p>
+<h2>Usage de l'intelligence artificielle</h2>
+<p>Ce site a été conçu, codé et rédigé avec l'aide d'une IA (Claude, d'Anthropic). Les chiffres ne sont pas produits par l'IA : ils sont calculés par un programme à partir des mesures de Météo-France, et ce programme est public. Les textes ont été relus et chaque affirmation chiffrée est sourcée.</p>
+<p>Code source et calculs : <a href="https://github.com/syrxXx/dernieregelee">github.com/syrxXx/dernieregelee</a>.</p>
