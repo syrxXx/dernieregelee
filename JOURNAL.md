@@ -33,3 +33,12 @@ Session 1 : ~1 h, 0 interruption.
 - Dépôt GitHub syrxXx/dernieregelee créé par l'utilisateur. Lecture OK, **push refusé (403)** : l'application Claude GitHub n'est pas installée sur le dépôt.
 - Friction : l'utilisateur a d'abord ajouté un connecteur MCP personnalisé (Copilot), puis cherché un compte « claude » à inviter comme collaborateur. Le bon chemin (connecteur GitHub prêt à l'emploi + application GitHub Claude) n'est pas évident pour un abonné Pro. Risque réel : inviter un inconnu nommé « Claude » avec droits d'écriture.
 - Friction : le formulaire Cloudflare trouvé en premier était une demande de démo commerciale, pas l'inscription.
+
+## Session 1 (suite) — 28/11/2026 20:00 : données et prototype
+- GitHub Actions : téléchargement Météo-France + communes OK. 1er run échoué à l'étape « commit » (dépôt modifié entre-temps) → ajout `concurrency` + `pull --rebase`. 2e run OK.
+- **1 620 stations** retenues (≥ 20 printemps complets 1996-2025). 96 pages villes, 31 légumes, 135 pages.
+- Contrôle de vraisemblance (médiane 1re gelée d'automne, 0 °C) vs repères publiés (tameteo, périodes plus anciennes) : Strasbourg 2 nov. (publié 20 oct.), Lyon 18 nov. (6 nov.), Bordeaux 26 nov. (9 nov.), Paris-Montsouris 4 déc. (9 nov.). Écart systématique de 1–3 semaines, cohérent avec une période plus récente et une station urbaine (Montsouris). Strasbourg dernière gelée médiane 10 avr. vs 3 avr. publié (2000-09) : cohérent.
+- Prototype testé en local (Chrome headless, mobile 390 px) : recherche, résultat, calendrier, aucune erreur JS. Bug corrigé : axe du graphique inversé.
+- Décision en attente : l'utilisateur veut des volumes de mots-clés avant d'acheter le domaine (Trends + Ubersuggest demandés). Domaine pas encore acheté.
+- Friction : aucun outil de mots-clés accessible depuis l'espace de travail → délégué à l'utilisateur.
+- Incertitude juridique notée : Cloudflare Web Analytics n'est pas dans la liste CNIL des outils exemptés ; sans cookie, mais un script lit des infos du terminal. À revérifier avant lancement.
