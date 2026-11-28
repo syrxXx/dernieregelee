@@ -1,0 +1,37 @@
+name: Données Météo-France
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/download.py", "scripts/build_data.py", "scripts/build_communes.py", ".github/workflows/data.yml"]
+  schedule:
+    - cron: "17 3 15 1 *"  # chaque 15 janvier : intégrer l'hiver écoulé
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Télécharger
+        run: python3 scripts/download.py data/raw
+      - name: Calculer
+        run: |
+          python3 scripts/build_data.py data/raw site/data
+          python3 scripts/build_communes.py data/raw/communes.json site/data/communes.json
+          ls data/raw | head -400 > site/data/sources.txt
+          du -sh site/data site/data/hist
+      - name: Committer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || git commit -m "Données : mise à jour automatique Météo-France"
+          git push
