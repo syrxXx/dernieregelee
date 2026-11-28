@@ -125,7 +125,7 @@ for (const v of villes) {
 <section id="resultat" aria-live="polite">${renderResult({ lieu: `Résultat pour ${v.nom}`, dist: v.dist, st: v.st, legumes })}</section>
 </div>
 <h2>Les 30 derniers printemps à ${esc(v.nom)}</h2>
-<p>Chaque point est la date de la dernière gelée sous abri d'un printemps. Ligne pointillée : date habituelle. Cercle vide en haut : printemps sans gelée.</p>
+<p>Chaque point est la date de la dernière gelée sous abri d'un printemps. Plus le point est haut, plus le gel a été tardif. Ligne pointillée : date habituelle. Cercle vide en bas : printemps sans gelée.</p>
 ${chart(hist, "g0", g.s[0] || null)}
 <details><summary>Voir les données année par année</summary>${histTable(hist, "g0")}</details>
 <p>Autre commune ? <a href="/">Utilisez l'outil</a>.</p>
